@@ -1,3 +1,11 @@
-FROM alpine:latest
+FROM node:24
 
-CMD ["echo", "hello, world!"]
+WORKDIR /usr/src/app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY app.js .
+
+CMD ["node", "app.js"]
